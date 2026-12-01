@@ -28,7 +28,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { COMPANY, LAUNCH_YEAR } from "@/components/site/site-data";
+import { COMPANY, LAUNCH_YEAR, PHONE_HREF } from "@/components/site/site-data";
 import { ArrowLink, Disclosure, EnquiryForm, SectionEyebrow, WhatsAppAction } from "@/components/site/site-shared";
 
 /* ---------- shared pieces ---------- */
@@ -107,7 +107,7 @@ function CtaBand({ eyebrow, title, children }: { eyebrow: string; title: string;
           <p>{children}</p>
         </div>
         <Button asChild className="button-contrast" size="lg">
-          <Link to="/contact" hash="enquiry">Get Assistance <ArrowRight /></Link>
+          <a href={PHONE_HREF}>Call {COMPANY.phone} <ArrowRight /></a>
         </Button>
       </div>
     </section>
@@ -218,8 +218,8 @@ export function HomePage() {
             <h1>Home internet and <span>cable TV</span>, made simple.</h1>
             <p>Choosing, setting up or fixing your connection shouldn’t feel like a puzzle. We help you understand your options and get things working.</p>
             <div className="hero-actions">
-              <Button asChild size="lg" className="dch-hero-cta"><Link to="/contact" hash="enquiry">Get Assistance <ArrowRight /></Link></Button>
-              <Link to="/contact" className="dch-hero-link">Speak With Support <ArrowRight /></Link>
+              <Button asChild size="lg" className="dch-hero-cta"><a href={PHONE_HREF}>Call {COMPANY.phone} <ArrowRight /></a></Button>
+              <a href={PHONE_HREF} className="dch-hero-link">Call {COMPANY.phone} <ArrowRight /></a>
             </div>
             <ul className="dch-hero-points">
               <li>Internet</li><li>Cable TV</li><li>Streaming</li><li>Wi-Fi setup</li>
@@ -276,7 +276,7 @@ export function HomePage() {
           <h3>{fit.title}</h3>
           <p>{fit.body}</p>
           <CheckList items={fit.points} />
-          <Button asChild><Link to="/contact" hash="enquiry">Talk it through with us <ArrowRight /></Link></Button>
+          <Button asChild><a href={PHONE_HREF}>Call {COMPANY.phone} <ArrowRight /></a></Button>
         </div>
       </section>
 
@@ -376,7 +376,7 @@ export function InternetPage() {
           <span className="live-pill"><span className="dot" /> Home internet assistance</span>
           <h1 className="display-heading">Make sense of your home internet.</h1>
           <p>Speeds, equipment, coverage, contracts: we help you understand it all and work out what suits the way you live online.</p>
-          <div className="hero-actions"><Button asChild size="lg"><Link to="/contact" hash="enquiry">Get Assistance <ArrowRight /></Link></Button></div>
+          <div className="hero-actions"><Button asChild size="lg"><a href={PHONE_HREF}>Call {COMPANY.phone} <ArrowRight /></a></Button></div>
           <p className="availability-note">What’s available differs from address to address. We help you ask the right questions of your provider.</p>
         </div>
         <Photo className="hero-photo" src="/images/northline-fiber.webp" alt="Fiber-optic cables glowing softly" caption="Fiber, cable, wireless: we help you understand the differences." priority />
@@ -460,7 +460,7 @@ export function CableTvPage() {
           <span className="live-pill"><span className="dot" /> TV &amp; streaming assistance</span>
           <h1 className="display-heading">Get more out of your TV setup.</h1>
           <p>Channel line-ups, DVRs, voice remotes and streaming apps can be confusing. We help you understand them and get everything working together.</p>
-          <div className="hero-actions"><Button asChild size="lg"><Link to="/contact" hash="enquiry">Get Assistance <ArrowRight /></Link></Button></div>
+          <div className="hero-actions"><Button asChild size="lg"><a href={PHONE_HREF}>Call {COMPANY.phone} <ArrowRight /></a></Button></div>
         </div>
         <Photo className="hero-photo" src="/images/northline-tv.webp" alt="A family relaxing together while watching television" caption="Everyone on the sofa, nothing buffering." priority />
       </section>
@@ -519,7 +519,7 @@ export function CableTvPage() {
               <p className="body-lead">If you’re reviewing internet and TV at the same time, we’ll help you understand how they fit together and what to ask about.</p>
             </div>
             <div className="bundle-actions">
-              <Button asChild size="lg"><Link to="/contact" hash="enquiry">Request Help <ArrowRight /></Link></Button>
+              <Button asChild size="lg"><a href={PHONE_HREF}>Call {COMPANY.phone} <ArrowRight /></a></Button>
               <ArrowLink to="/internet">Internet help</ArrowLink>
             </div>
           </div>
@@ -539,7 +539,7 @@ export function AboutPage() {
           <SectionEyebrow>ABOUT DIGITAL CABLE HUB</SectionEyebrow>
           <h1 className="display-heading">A fresh start for a frustrating topic.</h1>
           <p>{COMPANY.name} began in {LAUNCH_YEAR} with a simple idea: understanding your home internet and TV shouldn’t require a manual and a free afternoon.</p>
-          <div className="hero-actions"><Button asChild><Link to="/contact">Speak With Support <ArrowRight /></Link></Button></div>
+          <div className="hero-actions"><Button asChild><a href={PHONE_HREF}>Call {COMPANY.phone} <ArrowRight /></a></Button></div>
         </div>
         <Photo className="hero-photo" src="/images/northline-home-work.webp" alt="A person working comfortably at home" caption="Technology works best when it fades into the background." priority />
       </section>
@@ -602,7 +602,7 @@ export function AboutPage() {
               <SectionEyebrow>OUR SUPPORT PROMISE</SectionEyebrow>
               <h2 className="section-heading">A real person, a straight answer.</h2>
               <p className="body-lead">Call {COMPANY.phone} during support hours ({COMPANY.supportHours}) and you’ll reach a member of our team. If we can’t solve it on the first call, we’ll tell you what happens next.</p>
-              <Button asChild><Link to="/contact">Contact support <ArrowRight /></Link></Button>
+              <Button asChild><a href={PHONE_HREF}>Call {COMPANY.phone} <ArrowRight /></a></Button>
             </div>
           </div>
         </div>
@@ -622,7 +622,7 @@ export function ContactPage() {
           <h1 className="display-heading">Let’s talk it through.</h1>
           <p>Ask about home internet, TV or streaming, or request a hand with something that isn’t working.</p>
           <div className="contact-details">
-            <div className="contact-detail"><Phone aria-hidden="true" /><div><strong>Phone</strong><a href={`tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`}>{COMPANY.phone}</a></div></div>
+            <div className="contact-detail"><Phone aria-hidden="true" /><div><strong>Phone</strong><a href={PHONE_HREF}>{COMPANY.phone}</a></div></div>
             <div className="contact-detail"><Clock aria-hidden="true" /><div><strong>Support hours</strong><span>{COMPANY.supportHours}</span></div></div>
             <div className="contact-detail"><Mail aria-hidden="true" /><div><strong>Email</strong><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div></div>
             <div className="contact-detail"><House aria-hidden="true" /><div><strong>Office</strong><span>{COMPANY.address}</span></div></div>

@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { COMPANY, FOOTER_NOTE, NAVIGATION } from "@/components/site/site-data";
+import { COMPANY, FOOTER_NOTE, NAVIGATION, PHONE_HREF } from "@/components/site/site-data";
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   return (
@@ -12,6 +12,9 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       <SiteHeader />
       <main id="main-content" className="site-main">{children}</main>
       <SiteFooter />
+      <a className="sticky-call" href={PHONE_HREF} aria-label={`Call ${COMPANY.phone}`}>
+        <Phone aria-hidden="true" /> <span>Call {COMPANY.phone}</span>
+      </a>
     </div>
   );
 }
@@ -52,9 +55,9 @@ function SiteHeader() {
             </div>
             {/* The only call-to-action: sits in the bar on desktop and at the bottom of the drawer on small screens. */}
             <Button asChild className="site-nav-cta" size="sm">
-              <Link to="/contact" hash="enquiry" onClick={() => setMenuOpen(false)}>
-                Get Assistance <ArrowUpRight />
-              </Link>
+              <a href={PHONE_HREF} onClick={() => setMenuOpen(false)}>
+                <Phone /> Call {COMPANY.phone}
+              </a>
             </Button>
           </nav>
           <Button
@@ -107,7 +110,7 @@ function SiteFooter() {
           <div className="footer-column">
             <h2>Contact</h2>
             <ul>
-              <li><a href={`tel:${COMPANY.phone.replace(/[^\d+]/g, "")}`}>{COMPANY.phone}</a></li>
+              <li><a href={PHONE_HREF}>{COMPANY.phone}</a></li>
               <li><span>{COMPANY.supportHours}</span></li>
               <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
               <li><span>{COMPANY.address}</span></li>
