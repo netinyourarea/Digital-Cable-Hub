@@ -2,7 +2,7 @@ export const LAUNCH_YEAR = 2026;
 
 export const COMPANY = {
   name: "Digital Cable Hub",
-  phone: "(833) 878-1672",
+  phone: "(833) 201-3846",
   email: "support@digitalcablehub.example",
   address: "100 Backbone Way, Suite 200",
   whatsappNumber: "",
